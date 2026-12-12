@@ -13,6 +13,10 @@ set "EXE="
 
 if defined WORKBUDDY_EXE if exist "%WORKBUDDY_EXE%" set "EXE=%WORKBUDDY_EXE%"
 
+rem Since 5.12.x the top-level WorkBuddy.exe is only a launcher, so try the
+rem versioned Electron binary first.
+if not defined EXE for /f "usebackq delims=" %%P in (`powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0find-runtime.ps1"`) do set "EXE=%%P"
+
 if not defined EXE if exist "%LOCALAPPDATA%\Programs\WorkBuddy\WorkBuddy.exe" set "EXE=%LOCALAPPDATA%\Programs\WorkBuddy\WorkBuddy.exe"
 if not defined EXE if exist "%ProgramFiles%\WorkBuddy\WorkBuddy.exe" set "EXE=%ProgramFiles%\WorkBuddy\WorkBuddy.exe"
 

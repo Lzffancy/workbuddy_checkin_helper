@@ -19,7 +19,7 @@ JS="$APP_DIR/wb_buddy_auto.js"
 mkdir -p "$LOG_DIR"
 
 # 解密用的 WorkBuddy 运行时要能写临时目录；cron/精简环境可能没给 TMPDIR，这里兜底。
-export HOME="${HOME:-/Users/xifan}"
+export HOME="${HOME:-/Users/$(id -un)}"
 export TMPDIR="${TMPDIR:-/tmp}"
 
 # 先给一个稳妥的基础 PATH（launchd/cron 的精简环境里 date/tee/mkdir 也要能用）。
