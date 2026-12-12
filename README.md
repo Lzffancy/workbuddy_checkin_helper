@@ -18,6 +18,11 @@
 
 其余逻辑、接口调用、输出结构均未改动。
 
+**其它调整：**
+
+- 修复 Windows 各入口脚本（`daily-checkin.bat`、`bin/run-windows.bat`、`auto-checkin-silent.vbs`），统一改为优先探测版本目录；`bin/find-runtime.ps1` 负责按版本号数值降序挑选。
+- 移除原版的 `bin/wb_buddy_auto.py`。它是废弃的 Python 实现，在当前客户端上会返回 `AUTH_ERROR / HELPER_PROTOCOL`，保留只会误导。
+
 ## 前置条件
 
 安装并已登录 WorkBuddy 桌面端。脚本以桌面端自带的 Electron 二进制作为 JS 运行时，用于就地解密 `sym-v1` 格式的本地登录态；纯 node 不具备该能力，脚本会自动重启到 Electron 运行时。不需要 Python，也不需要单独安装 Node。
@@ -38,7 +43,7 @@ node bin/wb_buddy_auto.js --doctor
 bin\run-windows.bat
 ```
 
-常用参数：`--no-travel` 只签到不处理旅行，`--dry-run` 只查状态不写操作。
+仅支持两个入口：无参数执行完整签到与旅行，`--doctor` 做离线自检。传入其它参数会返回 `ERROR: 未知命令`。
 
 环境变量覆盖：`WORKBUDDY_EXE` 指定桌面端可执行文件，`WORKBUDDY_AUTH_FILE` 指定凭据文件。
 
