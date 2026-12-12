@@ -3,8 +3,8 @@
   "version": "1.2.3",
   "description": "Automate WorkBuddy Buddy Gas Station daily check-in and cat travel to collect points safely from the local desktop session.",
   "author": {
-    "name": "xifan",
-    "email": "xifanCode@users.noreply.github.com"
+    "name": "Lzffancy",
+    "email": "46028854+Lzffancy@users.noreply.github.com"
   },
   "agents": ["./agents/workbuddy-checkin-helper.md"],
 
@@ -12,12 +12,12 @@
   "agentName": "workbuddy-checkin-helper",
 
   "displayName": {
-    "en": "Buddy Check-in Helper",
-    "zh": "Buddy加油站小助手"
+    "en": "WorkBuddy Check-in Helper",
+    "zh": "WorkBuddy 签到助手"
   },
   "profession": {
     "en": "WorkBuddy Daily Check-in Assistant",
-    "zh": "WorkBuddy积分签到助手"
+    "zh": "WorkBuddy 积分签到助手"
   },
   "displayDescription": {
     "en": "One-tap WorkBuddy daily check-in and cat travel. Reads local desktop session, idempotent, never leaks tokens.",
