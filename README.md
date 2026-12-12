@@ -2,6 +2,19 @@
 
 一键完成 WorkBuddy「Buddy 加油站」每日积分签到与派猫猫旅行。读取本机桌面端登录态，幂等防重复领取，不打印、不外传任何凭据。
 
+> **AI 助手请先读 [`AGENTS.md`](./AGENTS.md)**，里面有安装分支、验证命令与定时任务模板。本文件是给人看的。
+
+## 安装
+
+两种形态，按需选一种：
+
+| 形态 | 安装方式 |
+|------|----------|
+| 技能（推荐，最省事） | 下载 [`dist/workbuddy-daily-checkin.zip`](./dist/workbuddy-daily-checkin.zip)，在 **设置 → 技能 → 上传技能** 导入 |
+| 专家包 | 插件管理 → **从本地目录导入**，选择本仓库根目录（含 `.codebuddy-plugin/` 的那一层），然后重启客户端 |
+
+装完重启客户端，在对话里说「签到」即可。
+
 ## 来源
 
 本项目 fork 自 [xifan/workBuddyIntegral](https://github.com/xifanCode/workBuddyIntegral)，遵循 MIT License。原作者的说明保留在 [`README-原作者说明.md`](./README-原作者说明.md)。
